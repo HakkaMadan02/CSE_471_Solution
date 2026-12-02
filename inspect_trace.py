@@ -23,7 +23,10 @@ for message in trace["messages"]:
     if message.get("type") != "tool":
         continue
 
-    if message.get("name") != "tavily_extract":
+    if message.get("name") not in {
+        "tavily_extract",
+        "browser_extract",
+    }:
         continue
 
     content = message.get("content")
